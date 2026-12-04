@@ -33,11 +33,11 @@ data "azapi_resource_action" "subscription_management_groups" {
 module "role_assignments" {
   source = "../../"
 
-  location = var.location # Not supported by v0.3.1; pre.ps1 removes this line.
   app_registrations_by_principal_id = {
     test_identity = data.azapi_client_config.current.object_id
   }
   enable_telemetry = var.enable_telemetry
+  location         = var.location # Not supported by v0.3.1; pre.ps1 removes this line.
   role_assignments_azure_resource_manager = {
     cost_management_reader = {
       principal_id         = data.azapi_client_config.current.object_id

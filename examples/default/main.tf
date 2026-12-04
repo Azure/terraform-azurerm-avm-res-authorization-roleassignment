@@ -1,11 +1,11 @@
 module "role_assignments" {
   source = "../../"
 
-  location                          = var.location
   app_registrations_by_client_id    = local.app_registrations_by_client_id
   app_registrations_by_principal_id = local.app_registrations_by_principal_id
   # source = "Azure/avm-ptn-authorization-roleassignment/azurerm"
   enable_telemetry = var.enable_telemetry
+  location         = var.location
   # Access to the new test management group can take a few minutes to propagate.
   retry = {
     error_message_regex  = ["AuthorizationFailed"]
