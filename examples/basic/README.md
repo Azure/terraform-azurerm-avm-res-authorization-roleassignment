@@ -6,7 +6,7 @@ This example uses the `role_assignments_azure_resource_manager` input to assign 
 
 ```hcl
 terraform {
-  required_version = "~> 1.6"
+  required_version = "~> 1.11"
 
   required_providers {
     azapi = {
@@ -51,7 +51,7 @@ module "role_assignments" {
 
 The following requirements are needed by this module:
 
-- <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) (~> 1.6)
+- <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) (~> 1.11)
 
 - <a name="requirement_azapi"></a> [azapi](#requirement\_azapi) (~> 2.12)
 

@@ -6,9 +6,9 @@ This is an end-to-end example of the module's Azure Resource Manager role assign
 
 The principals are the identity running Terraform plus managed identities that the example creates through Azure Resource Manager: system-assigned identities on Automation accounts, and user-assigned identities. The example creates no Entra ID users, groups, or app registrations, so it needs no Microsoft Graph write permissions. It also assigns only non-privileged roles, such as Contributor and Reader.
 
-The test management group's parent defaults to the test subscription's parent management group, found through Azure Resource Graph. Set `test_management_group_display_name` to use a different existing management group.
+The test management group's parent defaults to the test subscription's parent management group, found through Azure Resource Graph. Set `test_management_group_display_name` to use a different existing management group. The deployment identity needs access to that group; this example does not grant permissions.
 
-Set `include_custom_role_definition` to `true` to test a custom role definition called `Example-Role`. That role must already exist, because creating role definitions during the test is too slow.
+The example also creates a custom role definition under that parent management group and assigns it by name. Set `include_custom_role_definition` to `false` to skip it.
 
 ```hcl
 module "role_assignments" {
@@ -56,7 +56,7 @@ data "azapi_client_config" "current" {}
 
 The following requirements are needed by this module:
 
-- <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) (~> 1.6)
+- <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) (~> 1.11)
 
 - <a name="requirement_azapi"></a> [azapi](#requirement\_azapi) (~> 2.12)
 
@@ -74,11 +74,13 @@ The following resources are used by this module:
 - [azapi_resource.automation_account](https://registry.terraform.io/providers/Azure/azapi/latest/docs/resources/resource) (resource)
 - [azapi_resource.management_group](https://registry.terraform.io/providers/Azure/azapi/latest/docs/resources/resource) (resource)
 - [azapi_resource.resource_group](https://registry.terraform.io/providers/Azure/azapi/latest/docs/resources/resource) (resource)
+- [azapi_resource.test_role_definition](https://registry.terraform.io/providers/Azure/azapi/latest/docs/resources/resource) (resource)
 - [azapi_resource.user_assigned_identity](https://registry.terraform.io/providers/Azure/azapi/latest/docs/resources/resource) (resource)
 - [random_pet.automation_account](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/pet) (resource)
 - [random_pet.management_group_name](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/pet) (resource)
 - [random_pet.resource_group_name](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/pet) (resource)
 - [random_pet.user_assigned_managed_identity](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/pet) (resource)
+- [random_uuid.test_role_definition](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/uuid) (resource)
 - [time_sleep.after_management_group_creation](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/sleep) (resource)
 - [time_sleep.before_service_principal_read_creation](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/sleep) (resource)
 - [azapi_client_config.current](https://registry.terraform.io/providers/Azure/azapi/latest/docs/data-sources/client_config) (data source)
@@ -116,11 +118,11 @@ Default: `true`
 
 ### <a name="input_include_custom_role_definition"></a> [include\_custom\_role\_definition](#input\_include\_custom\_role\_definition)
 
-Description: This variable is used to control whether the example tests a custom role definition.
+Description: Whether the example creates a custom role definition under the test parent management group and assigns it by name.
 
 Type: `bool`
 
-Default: `false`
+Default: `true`
 
 ### <a name="input_location"></a> [location](#input\_location)
 
