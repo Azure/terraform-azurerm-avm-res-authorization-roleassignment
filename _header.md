@@ -2,16 +2,24 @@
 
 This module creates Azure role assignments with AzAPI for Azure Resource Manager scopes and continues to resolve Entra ID principals and directory roles with AzureAD.
 
-It supports role assignments at management group, subscription, resource group, and arbitrary scope levels, plus a basic mode for directly supplied role assignment definitions.
-
-This provider migration is breaking for existing AzureRM-managed role assignments because AzAPI requires explicit deterministic resource names.
+It supports role assignments at management group, subscription, resource group, resource, and arbitrary scope levels, plus a basic mode for directly supplied role assignment definitions.
 
 TL;DR: Skip to the [Examples](#examples) section for common usage patterns.
+
+## Upgrading from v0.3.x
+
+This release replaces the AzureRM provider with AzAPI. Terraform 1.11 or later is required, and the module no longer requires `hashicorp/azurerm`.
+
+- `moved` blocks move existing `azurerm_role_assignment` resources to `azapi_resource` at the same instance keys. Existing assignments keep their names and are not recreated.
+- The first `terraform apply` after upgrading shows an in-place update for each existing role assignment while its state moves to AzAPI. No assignments are deleted or recreated. Inspect your upgrade plan before applying.
+- Telemetry uses an empty subscription-scoped AzAPI deployment instead of the ModTM provider. When telemetry is enabled, which is the default, supply `location` and grant the deployment identity `Microsoft.Resources/deployments/read`, `write`, and `delete` at its active subscription scope. Set `enable_telemetry = false` to omit both the deployment and its location requirement. Enabled telemetry updates its empty deployment on each apply.
+- Existing ModTM and telemetry UUID state is forgotten with `destroy = false`. Keep the old providers available for the first initialization of existing state.
 
 ## Examples
 
 - [`examples/basic`](examples/basic/) — a focused basic usage example for direct role assignments.
 - [`examples/default`](examples/default/) — the full end-to-end example used for testing.
+- [`examples/upgrade`](examples/upgrade/) — upgrades a v0.3.1 deployment to this version.
 
 ## Features
 

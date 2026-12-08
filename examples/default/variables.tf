@@ -18,9 +18,9 @@ DESCRIPTION
 
 variable "include_custom_role_definition" {
   type        = bool
-  default     = false
+  default     = true
   description = <<DESCRIPTION
-This variable is used to control whether the example tests a custom role definition.
+Whether the example creates a custom role definition under the test parent management group and assigns it by name.
 DESCRIPTION
 }
 
